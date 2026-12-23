@@ -1,4 +1,4 @@
-/**
+/*
 * @license Apache-2.0
 *
 * Copyright (c) 2026 The Stdlib Authors.
@@ -16,20 +16,11 @@
 * limitations under the License.
 */
 
-'use strict';
+// TypeScript Version: 4.1
 
-// MODULES //
+/// <reference types="https://cdn.jsdelivr.net/gh/stdlib-js/types@main/index.d.ts"/>
 
-var numelDimension = require( '@stdlib/ndarray-base-numel-dimension' );
-var getStrides = require( '@stdlib/ndarray-base-strides' );
-var getStride = require( '@stdlib/ndarray-base-stride' );
-var getOffset = require( '@stdlib/ndarray-base-offset' );
-var getData = require( '@stdlib/ndarray-base-data-buffer' );
-var ndarraylike2scalar = require( '@stdlib/ndarray-base-ndarraylike2scalar' );
-var strided = require( '@stdlib/blas-base-dtrsv' ).ndarray;
-
-
-// MAIN //
+import { float64ndarray, ndarray } from '@stdlib/types/ndarray';
 
 /**
 * Solves one of the systems of equations `A*x = b` or `A^T*x = b`, where `b` and `x` are one-dimensional ndarrays and `A` is an `N` by `N` unit, or non-unit, upper or lower triangular matrix.
@@ -44,8 +35,8 @@ var strided = require( '@stdlib/blas-base-dtrsv' ).ndarray;
 *     -   a zero-dimensional ndarray specifying whether `A` should be transposed, conjugate-transposed, or not transposed.
 *     -   a zero-dimensional ndarray specifying whether `A` has a unit or non-unit diagonal.
 *
-* @param {ArrayLikeObject<Object>} arrays - array-like object containing ndarrays
-* @returns {Object} output ndarray
+* @param arrays - array-like object containing ndarrays
+* @returns output ndarray
 *
 * @example
 * var Float64Matrix = require( '@stdlib/ndarray-matrix-float64' );
@@ -68,29 +59,9 @@ var strided = require( '@stdlib/blas-base-dtrsv' ).ndarray;
 * var bool = ( out === x );
 * // returns true
 */
-function dtrsv( arrays ) {
-	var trans;
-	var diag;
-	var uplo;
-	var st;
-	var x;
-	var A;
-
-	A = arrays[ 0 ];
-	x = arrays[ 1 ];
-
-	uplo = ndarraylike2scalar( arrays[ 2 ] );
-	trans = ndarraylike2scalar( arrays[ 3 ] );
-	diag = ndarraylike2scalar( arrays[ 4 ] );
-
-	st = getStrides( A, false );
-
-	strided( uplo, trans, diag, numelDimension( A, 0 ), getData( A ), st[ 0 ], st[ 1 ], getOffset( A ), getData( x ), getStride( x, 0 ), getOffset( x ) ); // eslint-disable-line max-len
-
-	return x;
-}
+declare function dtrsv( arrays: [ float64ndarray, float64ndarray, ndarray, ndarray, ndarray ] ): float64ndarray;
 
 
 // EXPORTS //
 
-module.exports = dtrsv;
+export = dtrsv;
